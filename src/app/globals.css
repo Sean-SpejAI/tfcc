@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #1d211e;
+  --char: #2b302c;
+  --char2: #323a34;
+  --soft: #5b605b;
+  --paper: #f7f3ec;
+  --stone: #efe7da;
+  --line: #dcd2c2;
+  --white: #fffdf9;
+  --crimson: #c8093b;
+  --crimson-bright: #ec0b43;
+  --crimson-dark: #9c0730;
+  --crimson-tint: #fde6eb;
+  --gold: #feb546;
+  --gold-dark: #8a5606;
+  --gold-tint: #fdf1dc;
+  --teal: #0f6e6a;
+  --teal-tint: #e3f4f3;
+}
+
+[data-theme="dark"] {
+  --ink: #f0ede6;
+  --soft: #b8bdb5;
+  --paper: #191d1a;
+  --stone: #232824;
+  --line: #343b35;
+  --white: #222723;
+  --crimson-tint: #3a1520;
+  --gold-tint: #332713;
+  --teal-tint: #132d2c;
+}
+
+@theme inline {
+  --font-serif: var(--font-dm-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-bricolage), "Helvetica Neue", Arial, sans-serif;
+  --color-ink: var(--ink);
+  --color-char: var(--char);
+  --color-char2: var(--char2);
+  --color-soft: var(--soft);
+  --color-paper: var(--paper);
+  --color-stone: var(--stone);
+  --color-line: var(--line);
+  --color-cream: var(--white);
+  --color-crimson: var(--crimson);
+  --color-crimson-bright: var(--crimson-bright);
+  --color-crimson-dark: var(--crimson-dark);
+  --color-crimson-tint: var(--crimson-tint);
+  --color-gold: var(--gold);
+  --color-gold-dark: var(--gold-dark);
+  --color-gold-tint: var(--gold-tint);
+  --color-teal: var(--teal);
+  --color-teal-tint: var(--teal-tint);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-bricolage), "Helvetica Neue", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Editorial typography helpers matching Capitol City Church */
+.font-display {
+  font-family: var(--font-dm-serif), Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "◆";
+  font-size: 0.65rem;
+  line-height: 1;
+}
+
+.eyebrow-crimson {
+  color: var(--crimson);
+}
+
+.eyebrow-gold {
+  color: var(--gold);
+}
+
+.eyebrow-light {
+  color: #f4d2d9;
+}
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.btn-pill:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--crimson);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--crimson-dark);
+}
+
+.btn-outline-ink {
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  background-color: transparent;
+}
+
+.btn-outline-ink:hover {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.btn-outline-light {
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  color: #ffffff;
+  background-color: transparent;
+}
+
+.btn-outline-light:hover {
+  background-color: #ffffff;
+  color: #1d211e;
+}
+
+.btn-cream {
+  background-color: #fffdf9;
+  color: #1d211e;
+}
+
+.btn-cream:hover {
+  background-color: #efe7da;
+}
+
+.editorial-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  transition: color 150ms ease, gap 150ms ease;
+}
+
+.editorial-link:hover {
+  gap: 0.55rem;
+}
+
+/* Signature subtle V-notch transition between sections */
+.section-notch-top {
+  position: relative;
+}
+
+.section-notch-top::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 18px solid transparent;
+  border-right: 18px solid transparent;
+  border-top: 16px solid var(--paper);
+}
+
+/* Focus visibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 3px;
+}
